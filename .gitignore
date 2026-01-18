@@ -1,0 +1,13 @@
+# Virtual environment
+myenv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# Model files (optional, add if needed)
+*.pt
+*.pth

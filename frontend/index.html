@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindIt | Modern Lost & Found</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="landing-page" class="hero-section">
+        <nav class="landing-nav">
+            <div class="brand-logo">FindIt</div>
+            <button class="primary-btn small" onclick="goToDashboard()">Get Started</button>
+        </nav>
+
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Lost Something?<br>
+                <span class="highlight-blue">Find It Faster.</span>
+            </h1>
+            <p class="hero-subtitle">
+                AI-powered recovery platform connecting lost items with their owners using advanced image recognition.
+            </p>
+            <button class="primary-btn large" onclick="goToDashboard()">Get Started &rarr;</button>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon">🔍</div>
+                <h3>Smart Search</h3>
+                <p>Upload a photo and let AI find matches instantly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🛡️</div>
+                <h3>Secure Contact</h3>
+                <p>Connect with finders without revealing private info.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">⚡</div>
+                <h3>Instant Alerts</h3>
+                <p>Get notified the moment a match is found.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard-page" class="hidden">
+        <nav class="dashboard-nav">
+            <div class="brand-logo white-logo">FindIt</div>
+            <button class="nav-link" onclick="goHome()">Logout</button>
+        </nav>
+
+        <div class="app-container">
+            <div class="toggle-switch">
+                <button class="toggle-btn active" onclick="switchTab('lost')">
+                    I Lost an Item
+                </button>
+                <button class="toggle-btn" onclick="switchTab('found')">
+                    I Found an Item
+                </button>
+            </div>
+
+            <div class="card-container">
+                
+                <div id="lost-section" class="form-section active-section">
+                    <div class="section-header">
+                        <h2>Report Lost Item</h2>
+                        <p>Fill in the details below to start the AI search.</p>
+                    </div>
+                    <form id="lost-form">
+                        <input type="hidden" name="type" value="lost">
+                        <div class="input-group">
+                            <label>Contact Info</label>
+                            <input type="text" name="contact" placeholder="name@example.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Description</label>
+                            <textarea name="description" placeholder="E.g. Blue leather wallet with ID inside..."></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>Upload Image (Optional)</label>
+                            <div class="file-upload-wrapper">
+                                <input type="file" name="file" accept="image/*">
+                            </div>
+                        </div>
+                        <button type="submit" class="primary-btn full-width">Search Database</button>
+                    </form>
+                </div>
+
+                <div id="found-section" class="form-section hidden">
+                    <div class="section-header">
+                        <h2>Report Found Item</h2>
+                        <p>Help return an item to its rightful owner.</p>
+                    </div>
+                    <form id="found-form">
+                        <input type="hidden" name="type" value="found">
+                        <div class="input-group">
+                            <label>Contact Info</label>
+                            <input type="text" name="contact" placeholder="name@example.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Description</label>
+                            <textarea name="description" placeholder="Describe what you found..."></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>Upload Image (Optional)</label>
+                            <div class="file-upload-wrapper">
+                                <input type="file" name="file" accept="image/*">
+                            </div>
+                        </div>
+                        <button type="submit" class="primary-btn full-width">Submit Found Item</button>
+                    </form>
+                </div>
+
+                <div id="result-box" class="result-box hidden">
+                    <div class="result-icon">🤖</div>
+                    <h3 id="result-title">Analyzing...</h3>
+                    <p id="result-msg">Please wait while we scan.</p>
+                    <div id="match-data" class="hidden match-details">
+                        <div class="score-badge">Match Confidence: <span id="score"></span></div>
+                        <p><strong>Item:</strong> <span id="match-desc"></span></p>
+                        <a id="match-contact" class="contact-link">Contact User</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
